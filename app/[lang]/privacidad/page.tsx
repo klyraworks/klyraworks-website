@@ -1,19 +1,19 @@
-import { LegalPage } from "@/components/legal/legal-page"
-import privacidad from "@/content/legal/es/privacidad"
-import { getDictionary } from "@/lib/i18n/get-dictionary"
-import { legalMetadata, resolveLegalLocale } from "@/lib/legal/route"
+import { notFound } from "next/navigation"
+import { ProtoLegalPage } from "@/components/proto/legal-page"
+import { isLocale } from "@/lib/i18n/config"
+import { legalMetadata } from "@/lib/legal/route"
 
-// Solo /es y /en; /en/privacidad redirige a /en/privacy.
+type Props = { params: Promise<{ lang: string }> }
+
+// Solo /es y /en. En inglés la ruta es /privacy: el proxy la reescribe a esta carpeta.
 export const dynamicParams = false
 
-type PageProps = { params: Promise<{ lang: string }> }
-
-export function generateMetadata({ params }: PageProps) {
+export function generateMetadata({ params }: Props) {
   return legalMetadata(params, "privacy")
 }
 
-export default async function Page({ params }: PageProps) {
-  const lang = await resolveLegalLocale(params, "privacy", "es")
-  const dict = await getDictionary(lang)
-  return <LegalPage lang={lang} page={dict.legal.privacy} texts={dict.legal} document={privacidad} />
+export default async function Page({ params }: Props) {
+  const { lang } = await params
+  if (!isLocale(lang)) notFound()
+  return <ProtoLegalPage doc="privacy" locale={lang} />
 }

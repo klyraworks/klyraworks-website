@@ -552,7 +552,7 @@ export function Process() {
  * ------------------------------------------------------------------ */
 
 export function Closing() {
-  const { t, locale } = useI18n()
+  const { t } = useI18n()
   const c = t.contact
   const root = useRef<HTMLElement>(null)
   useHeadingIn(root, (q) => {
@@ -622,9 +622,6 @@ export function Closing() {
           ))}
         </ul>
 
-        <Link href={`/${locale}#contacto`} className="text-link">
-          {c.form}
-        </Link>
       </div>
     </section>
   )
@@ -639,7 +636,6 @@ export function Foot() {
         <nav aria-label={t.foot.nav}>
           <Link href={protoHref(locale, "privacy")}>{t.foot.privacy}</Link>
           <Link href={protoHref(locale, "terms")}>{t.foot.terms}</Link>
-          <Link href={`/${locale}`}>{t.foot.current}</Link>
         </nav>
       </div>
     </footer>

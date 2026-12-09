@@ -1,13 +1,13 @@
 import main from "@/content/dictionaries/es"
 
 /*
- * Textos del prototipo en español. Cada idioma tiene un archivo con esta
+ * Textos del sitio en español. Cada idioma tiene un archivo con esta
  * misma forma (types.ts); para añadir uno basta con copiarlo y traducirlo.
  * Lo marcado con **…** es el realce de los rótulos y {n} se rellena con fill().
  * Los datos de los escenarios son de ejemplo: ilustran un negocio cualquiera.
  */
 
-/** Del caso del sitio actual, solo lo que usa el prototipo */
+/** Del caso del sitio actual, solo lo que usa este sitio */
 type CaseText = { title: string; kind: string; problem: string; solution: string; result: string; stack: readonly string[] }
 
 export const pick = ({ title, kind, problem, solution, result, stack }: CaseText) => ({
@@ -20,10 +20,6 @@ export const pick = ({ title, kind, problem, solution, result, stack }: CaseText
 })
 
 const es = {
-  meta: {
-    title: "Klyra Works · Prototipo de rediseño",
-    description: "Prototipo del nuevo recorrido de klyraworks.com, con el lenguaje visual de los vídeos.",
-  },
 
   common: {
     skip: "Saltar al contenido",
@@ -346,15 +342,13 @@ const es = {
     phone: "Teléfono",
     location: "Ubicación",
     country: "Ecuador",
-    form: "¿Prefieres un formulario? Usa el de la página actual",
   },
 
   foot: {
-    line: "© 2026 Klyra Works · Prototipo de rediseño",
+    line: "© 2026 Klyra Works · La Maná, Ecuador",
     nav: "Legal",
     privacy: "Privacidad",
     terms: "Términos",
-    current: "Página actual",
   },
 
   story: {

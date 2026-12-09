@@ -1,10 +1,13 @@
 import { defaultLocale, isLocale, type Locale } from "@/lib/i18n/config"
 
-/** Base del prototipo. Cada idioma vive en /prototipo/{idioma}. */
-export const PROTO = "/prototipo"
+/** Base del sitio. Cada idioma vive en /{idioma}: /es, /en. */
+export const PROTO = ""
+
+/** Dirección donde vivió el prototipo; el proxy la redirige a la raíz. */
+export const LEGACY_PROTO = "/prototipo"
 
 /*
- * Las carpetas de app/prototipo/[lang] llevan el nombre del idioma por
+ * Las carpetas de app/[lang] llevan el nombre del idioma por
  * defecto (español). En los demás idiomas la ruta se traduce y el proxy
  * la reescribe a esa carpeta. Un idioma nuevo solo añade su columna aquí.
  */
@@ -18,7 +21,7 @@ type SegmentKey = keyof typeof SEGMENTS
 
 export type ProtoPage = "home" | "privacy" | "terms" | { case: string }
 
-/** protoHref("en", { case: "finanzas" }) → "/prototipo/en/cases/finanzas" */
+/** protoHref("en", { case: "finanzas" }) → "/en/cases/finanzas" */
 export function protoHref(locale: Locale, page: ProtoPage = "home"): string {
   const base = `${PROTO}/${locale}`
   if (page === "home") return base
@@ -34,7 +37,7 @@ function segmentKey(segment: string | undefined): SegmentKey | null {
   return null
 }
 
-/** Separa "/prototipo/en/cases/x" en idioma (si lo hay) y el resto de segmentos. */
+/** Separa "/en/cases/x" en idioma (si lo hay) y el resto de segmentos. */
 function split(pathname: string) {
   const segments = pathname.slice(PROTO.length).split("/").filter(Boolean)
   const locale = isLocale(segments[0]) ? segments.shift()! : null
@@ -56,10 +59,10 @@ export function protoAlternate(pathname: string, target: Locale): string {
 }
 
 /**
- * Qué hace el proxy con una ruta del prototipo:
- *  - sin idioma (/prototipo, /prototipo/casos/x): redirige al preferido;
- *  - con el segmento de otro idioma (/prototipo/en/casos/x): redirige al propio;
- *  - con el segmento traducido (/prototipo/en/cases/x): reescribe a la carpeta.
+ * Qué hace el proxy con una ruta:
+ *  - sin idioma (/, /casos/x): redirige al preferido;
+ *  - con el segmento de otro idioma (/en/casos/x): redirige al propio;
+ *  - con el segmento traducido (/en/cases/x): reescribe a la carpeta.
  */
 export function protoRoute(pathname: string, preferred: () => Locale): { redirect: string } | { rewrite: string } | null {
   const { locale, segments } = split(pathname)
