@@ -1,11 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
-import { PROTO, protoRoute } from "@/components/proto/routes"
-import { defaultLocale, isLocale, LOCALE_COOKIE, locales, type Locale } from "@/lib/i18n/config"
+import { LEGACY_PROTO, protoRoute } from "@/components/proto/routes"
+import { defaultLocale, isLocale, LOCALE_COOKIE, type Locale } from "@/lib/i18n/config"
 import { negotiateLocale } from "@/lib/i18n/negotiate"
-
-function hasLocalePrefix(pathname: string) {
-  return locales.some((locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`))
-}
 
 /** Idioma preferido: cookie NEXT_LOCALE → Accept-Language → es. */
 function preferredLocale(request: NextRequest): Locale {
@@ -13,33 +9,34 @@ function preferredLocale(request: NextRequest): Locale {
   return isLocale(cookieLocale) ? cookieLocale : (negotiateLocale(request.headers.get("accept-language")) ?? defaultLocale)
 }
 
-function redirectTo(request: NextRequest, pathname: string) {
+function redirectTo(request: NextRequest, pathname: string, status: 307 | 308 = 307) {
   const url = request.nextUrl.clone()
   url.pathname = pathname
-  const response = NextResponse.redirect(url, 307)
-  response.headers.set("Vary", "Cookie, Accept-Language")
+  const response = NextResponse.redirect(url, status)
+  if (status === 307) response.headers.set("Vary", "Cookie, Accept-Language")
   return response
 }
 
 /**
- * Next 16: proxy (antes middleware). Rutas sin prefijo de idioma se redirigen (307)
- * a /es o /en según el idioma preferido. El prototipo (/prototipo) sigue la
- * misma regla con sus propias rutas: ver components/proto/routes.ts.
+ * Next 16: proxy (antes middleware).
+ *  - / y las rutas sin idioma se redirigen (307) a /es o /en según el idioma preferido.
+ *  - Las rutas en inglés (/en/cases, /en/privacy, /en/terms) se reescriben a sus
+ *    carpetas (casos, privacidad, terminos): ver components/proto/routes.ts.
+ *  - /prototipo/… era la dirección de prueba del diseño: redirige para siempre a la raíz.
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
-  if (pathname === PROTO || pathname.startsWith(`${PROTO}/`)) {
-    const route = protoRoute(pathname, () => preferredLocale(request))
-    if (!route) return NextResponse.next()
-    if ("redirect" in route) return redirectTo(request, route.redirect)
-    const url = request.nextUrl.clone()
-    url.pathname = route.rewrite
-    return NextResponse.rewrite(url)
+  if (pathname === LEGACY_PROTO || pathname.startsWith(`${LEGACY_PROTO}/`)) {
+    return redirectTo(request, pathname.slice(LEGACY_PROTO.length) || "/", 308)
   }
 
-  if (hasLocalePrefix(pathname)) return NextResponse.next()
-  return redirectTo(request, `/${preferredLocale(request)}${pathname === "/" ? "" : pathname}`)
+  const route = protoRoute(pathname, () => preferredLocale(request))
+  if (!route) return NextResponse.next()
+  if ("redirect" in route) return redirectTo(request, route.redirect)
+  const url = request.nextUrl.clone()
+  url.pathname = route.rewrite
+  return NextResponse.rewrite(url)
 }
 
 export const config = {

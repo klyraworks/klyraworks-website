@@ -1,19 +1,19 @@
-import { LegalPage } from "@/components/legal/legal-page"
-import terminos from "@/content/legal/es/terminos"
-import { getDictionary } from "@/lib/i18n/get-dictionary"
-import { legalMetadata, resolveLegalLocale } from "@/lib/legal/route"
+import { notFound } from "next/navigation"
+import { ProtoLegalPage } from "@/components/proto/legal-page"
+import { isLocale } from "@/lib/i18n/config"
+import { legalMetadata } from "@/lib/legal/route"
 
-// Solo /es y /en; /en/terminos redirige a /en/terms.
+type Props = { params: Promise<{ lang: string }> }
+
+// Solo /es y /en. En inglés la ruta es /terms: el proxy la reescribe a esta carpeta.
 export const dynamicParams = false
 
-type PageProps = { params: Promise<{ lang: string }> }
-
-export function generateMetadata({ params }: PageProps) {
+export function generateMetadata({ params }: Props) {
   return legalMetadata(params, "terms")
 }
 
-export default async function Page({ params }: PageProps) {
-  const lang = await resolveLegalLocale(params, "terms", "es")
-  const dict = await getDictionary(lang)
-  return <LegalPage lang={lang} page={dict.legal.terms} texts={dict.legal} document={terminos} />
+export default async function Page({ params }: Props) {
+  const { lang } = await params
+  if (!isLocale(lang)) notFound()
+  return <ProtoLegalPage doc="terms" locale={lang} />
 }

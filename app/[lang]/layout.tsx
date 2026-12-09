@@ -1,36 +1,42 @@
-import type { Metadata } from "next"
-import type { ReactNode } from "react"
-import { notFound } from "next/navigation"
 import { Analytics } from "@vercel/analytics/next"
-import { IBM_Plex_Mono, Instrument_Sans } from "next/font/google"
-import { SiteFooter } from "@/components/layout/site-footer"
-import { SiteHeader } from "@/components/layout/site-header"
-import { SkipLink } from "@/components/layout/skip-link"
-import { WhatsAppFab } from "@/components/layout/whatsapp-fab"
+import type { Metadata, Viewport } from "next"
+import localFont from "next/font/local"
+import { notFound } from "next/navigation"
+import type { ReactNode } from "react"
+import { Hud } from "@/components/proto/hud"
+import { ProtoI18n } from "@/components/proto/i18n"
+import { THEME_KEY } from "@/components/proto/theme-key"
+import { protoDicts } from "@/content/proto"
 import { htmlLang, isLocale, locales } from "@/lib/i18n/config"
 import { getDictionary } from "@/lib/i18n/get-dictionary"
 import { buildPageMetadata, siteUrl } from "@/lib/seo/metadata"
-import "../globals.css"
+import "../proto.css"
 
-const instrument = Instrument_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-instrument",
+/* Tipografías de los vídeos de Klyra Works (OFL 1.1), servidas en local. */
+const display = localFont({
+  src: "../fonts/bricolage-latin.woff2",
+  weight: "200 800",
+  variable: "--f-display",
   display: "swap",
 })
 
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
+const mono = localFont({
+  src: "../fonts/jetbrainsmono-latin.woff2",
+  weight: "100 800",
+  variable: "--f-mono",
   display: "swap",
 })
 
+type Params = { params: Promise<{ lang: string }> }
+
+/* Un layout raíz por idioma: /es y /en. El proxy manda / al idioma de la
+ * cookie o del navegador. dynamicParams va en las páginas: aquí lo heredaría
+ * [...rest] y el 404 saldría fuera de este layout. */
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }))
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang } = await params
   if (!isLocale(lang)) return {}
   const dict = await getDictionary(lang)
@@ -50,31 +56,47 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
         { url: "/32-claro.png", sizes: "32x32", type: "image/png", media: "(prefers-color-scheme: dark)" },
         { url: "/logo-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
       ],
-      // Generado por app/apple-icon.tsx; se declara aquí porque los icons de este
-      // layout sustituyen a los detectados en la raíz de app/ (favicon.ico sí se conserva).
+      // Generado por app/apple-icon.tsx; se declara aquí porque estos icons
+      // sustituyen a los detectados en la raíz de app/ (favicon.ico sí se conserva).
       apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
     },
   }
 }
 
-type RootLayoutProps = {
-  children: ReactNode
-  params: Promise<{ lang: string }>
+export const viewport: Viewport = {
+  themeColor: "#0F1219",
 }
 
-export default async function RootLayout({ children, params }: RootLayoutProps) {
+/* El tema oscuro es el de partida. Si la persona eligió el claro, se aplica
+ * antes del primer pintado para que no parpadee. */
+const themeScript = `try{if(localStorage.getItem("${THEME_KEY}")==="light")document.documentElement.dataset.theme="light"}catch(e){}`
+
+/* La cabecera vive aquí y no en cada página: así el primer elemento de la
+ * página es su contenido y Next.js vuelve arriba al cambiar de ruta.
+ * data-scroll-behavior: Next quita el desplazamiento suave al navegar. */
+export default async function SiteLayout({ children, params }: Params & { children: ReactNode }) {
   const { lang } = await params
   if (!isLocale(lang)) notFound()
-  const dict = await getDictionary(lang)
+  const t = protoDicts[lang]
 
   return (
-    <html lang={htmlLang[lang]} className={`${instrument.variable} ${plexMono.variable}`}>
-      <body>
-        <SkipLink label={dict.common.skipToContent} />
-        <SiteHeader lang={lang} dict={dict} />
-        {children}
-        <SiteFooter lang={lang} dict={dict} />
-        <WhatsAppFab label={dict.whatsapp.fabLabel} message={dict.whatsapp.message} />
+    <html
+      lang={htmlLang[lang]}
+      className={`${display.variable} ${mono.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="kp">
+        <ProtoI18n locale={lang} t={t}>
+          <a className="skip" href="#contenido">
+            {t.common.skip}
+          </a>
+          <Hud />
+          {children}
+        </ProtoI18n>
         {/* Vercel Web Analytics (sin cookies). Solo en Vercel: fuera de ahí
             /_vercel/insights/script.js no existe y daría un 404 en consola. */}
         {process.env.VERCEL && <Analytics />}

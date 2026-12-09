@@ -2,13 +2,9 @@ import main from "@/content/dictionaries/en"
 import { pick } from "./es"
 import type { ProtoDict } from "./types"
 
-/* Textos del prototipo en inglés. Misma forma que es.ts. */
+/* Textos del sitio en inglés. Misma forma que es.ts. */
 
 const en: ProtoDict = {
-  meta: {
-    title: "Klyra Works · Redesign prototype",
-    description: "Prototype of the new klyraworks.com journey, in the visual language of our videos.",
-  },
 
   common: {
     skip: "Skip to content",
@@ -330,15 +326,13 @@ const en: ProtoDict = {
     phone: "Phone",
     location: "Location",
     country: "Ecuador",
-    form: "Prefer a form? Use the one on the current site",
   },
 
   foot: {
-    line: "© 2026 Klyra Works · Redesign prototype",
+    line: "© 2026 Klyra Works · La Maná, Ecuador",
     nav: "Legal",
     privacy: "Privacy",
     terms: "Terms",
-    current: "Current site",
   },
 
   story: {
