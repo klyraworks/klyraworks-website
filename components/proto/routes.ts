@@ -15,11 +15,13 @@ const SEGMENTS = {
   cases: { es: "casos", en: "cases" },
   privacy: { es: "privacidad", en: "privacy" },
   terms: { es: "terminos", en: "terms" },
+  /* Portafolio personal: un nombre propio no se traduce */
+  profile: { es: "oscarmoran", en: "oscarmoran" },
 } as const satisfies Record<string, Record<Locale, string>>
 
 type SegmentKey = keyof typeof SEGMENTS
 
-export type ProtoPage = "home" | "privacy" | "terms" | { case: string }
+export type ProtoPage = "home" | "privacy" | "terms" | "profile" | { case: string }
 
 /** protoHref("en", { case: "finanzas" }) → "/en/cases/finanzas" */
 export function protoHref(locale: Locale, page: ProtoPage = "home"): string {

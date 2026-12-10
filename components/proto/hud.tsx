@@ -91,7 +91,8 @@ export function Hud() {
           </nav>
           <ThemeToggle />
           <Link href={contactHere ? "#contacto" : `${home}#contacto`} className="btn btn-accent btn-sm">
-            {t.hud.quote}
+            {/* En el portafolio no se cotiza: se contacta a la persona */}
+            {pathname === protoHref(locale, "profile") ? t.profile.hudCta : t.hud.quote}
           </Link>
         </div>
       </div>

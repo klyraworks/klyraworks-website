@@ -22,6 +22,7 @@ import {
   Workflow,
 } from "lucide-react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { type KeyboardEvent, type ReactNode, useRef, useState } from "react"
 import { TikTokIcon } from "@/components/icons/tiktok"
 import { WhatsAppIcon } from "@/components/icons/whatsapp"
@@ -629,10 +630,18 @@ export function Closing() {
 
 export function Foot() {
   const { t, locale } = useI18n()
+  const pathname = usePathname()
+  const profileHref = protoHref(locale, "profile")
   return (
     <footer className="foot">
       <div className="wrap foot-in">
-        <span>{t.foot.line}</span>
+        <span>
+          {t.foot.line}
+          {" · "}
+          <Link href={profileHref} aria-current={pathname === profileHref ? "page" : undefined}>
+            {t.profile.footLink}
+          </Link>
+        </span>
         <nav aria-label={t.foot.nav}>
           <Link href={protoHref(locale, "privacy")}>{t.foot.privacy}</Link>
           <Link href={protoHref(locale, "terms")}>{t.foot.terms}</Link>
