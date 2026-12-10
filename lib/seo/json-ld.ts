@@ -28,3 +28,18 @@ export function professionalServiceJsonLd(lang: Locale, dict: Dictionary) {
     inLanguage: htmlLang[lang],
   }
 }
+
+/** Persona del portafolio (/[lang]/oscarmoran), enlazada al estudio. */
+export function personJsonLd(input: { lang: Locale; url: string; name: string; jobTitle: string; description: string; sameAs: string[] }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: input.name,
+    jobTitle: input.jobTitle,
+    description: input.description,
+    url: absoluteUrl(input.url),
+    worksFor: { "@id": `${absoluteUrl("/")}#organization`, "@type": "Organization", name: site.name },
+    sameAs: input.sameAs,
+    inLanguage: htmlLang[input.lang],
+  }
+}

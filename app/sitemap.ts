@@ -40,5 +40,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   })
 
-  return [...pages, ...cases]
+  // Portafolio personal: misma ruta en los dos idiomas
+  const profileLanguages: Record<string, string> = Object.fromEntries(
+    locales.map((locale) => [htmlLang[locale], absoluteUrl(protoHref(locale, "profile"))]),
+  )
+  profileLanguages["x-default"] = absoluteUrl(protoHref(defaultLocale, "profile"))
+  const profilePages = locales.map((locale) => ({
+    url: absoluteUrl(protoHref(locale, "profile")),
+    lastModified,
+    changeFrequency: "monthly" as const,
+    priority: 0.5,
+    alternates: { languages: profileLanguages },
+  }))
+
+  return [...pages, ...cases, ...profilePages]
 }
