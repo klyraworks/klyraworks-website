@@ -26,6 +26,7 @@ const es = {
     newTab: "(se abre en una pestaña nueva)",
     waMessage: main.whatsapp.message,
     sample: "Datos de ejemplo",
+    back: "Volver",
   },
 
   hud: {
@@ -342,6 +343,12 @@ const es = {
     phone: "Teléfono",
     location: "Ubicación",
     country: "Ecuador",
+    founder: {
+      title: "¿Quién va a construir tu sistema?",
+      lead: "Oscar Morán, fundador de Klyra Works y desarrollador full-stack. En su portafolio están sus proyectos, su experiencia y su formación.",
+      cta: "Ver su portafolio",
+    },
+    sections: "Secciones de la página",
   },
 
   foot: {

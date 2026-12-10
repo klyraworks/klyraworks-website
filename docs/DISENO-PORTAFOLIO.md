@@ -308,6 +308,7 @@ Una página larga, en el orden en que alguien que contrata lee un CV:
 
 - Rol en mono, el nombre como `h1` a `clamp(3.25rem, 12vw, 8.5rem)`, una frase en `--fg-2` y dos acciones: "Escribirme" (principal, a `#contacto`) y "Ver proyectos" (hilo, a `#proyectos`). Sin foto, sin escenario: la portada es tipográfica.
 - **Regla de años** (`ol.pf-ruler`, con `aria-label`): 2019 UTEQ · 2024 primer sistema freelance · 2024 EPUNEMI · 2025 UEES · Hoy. Vertical en el celular, horizontal desde 56rem. Cada año cuelga de la línea con un filete corto; "Hoy" lleva el punto en acento.
+- **Volver** (`components/proto/back-link.tsx`) encima del rol: lleva a la página anterior del sitio. La cabecera guarda la pila de rutas de la pestaña (sessionStorage); si se llegó desde fuera, el enlace va a la home. El mismo enlace está en los casos (a `#casos` si no hay página anterior) y en las páginas legales.
 - **Una sola entrada:** el texto sube 10 px escalonado, la línea se traza (`scaleX` o `scaleY` según la orientación) y los años aparecen. Antes de hidratar, esos elementos están ocultos por CSS (`.pf-hero:not([data-ready])`), con la misma salida de 2,5 s que la home por si JS no arranca. Con movimiento reducido no hay entrada.
 
 ### 10.5 Proyectos: carrusel
@@ -345,7 +346,8 @@ Las cifras se escriben con `formatNumber` según el idioma (coma decimal en espa
 
 - `showModal()`: el foco entra (al botón Cerrar), queda encerrado y Escape cierra. Clic en el fondo también cierra. Al cerrar, el foco vuelve al botón que la abrió.
 - Ancho `min(100% - 2rem, 68rem)`, relleno de 2,5rem desde 48rem, portada a la izquierda (1,15fr, mínimo 22rem de alto) y los datos a la derecha.
-- Entrada con `@starting-style` (opacidad y 8 px); el fondo se oscurece al 72 %. La página no se desplaza detrás (`html:has(.pf-sheet[open])`).
+- **Entrada en tres tiempos** (GSAP, en `profile-sheet.tsx`): el panel sube 40 px y crece desde 0,94 (0,55 s); luego entran el tipo y el nombre, el botón Cerrar gira a su sitio, la portada aparece y los datos bajan uno a uno; la portada se arma a los 0,5 s. El fondo se oscurece al 72 % con CSS.
+- **Salida** con CSS, más corta que la entrada (200 ms): baja 0,75rem, se encoge a 0,97 y se desvanece. Si se cierra a media entrada, la animación se deshace al pedir el cierre (botón, fondo o Escape) para que la salida parta limpia. Con movimiento reducido, solo un fundido. La página no se desplaza detrás (`html:has(.pf-sheet[open])`).
 - Contenido: tipo y año, nombre, la portada (se arma al abrir), Problema / Solución / Resultado / Tecnologías y, si `profile.fuelUrl` existe, "Abrir el dashboard".
 
 ### 10.7 Registros y contacto

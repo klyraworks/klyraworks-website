@@ -11,6 +11,7 @@ const en: ProtoDict = {
     newTab: "(opens in a new tab)",
     waMessage: main.whatsapp.message,
     sample: "Sample data",
+    back: "Back",
   },
 
   hud: {
@@ -326,6 +327,12 @@ const en: ProtoDict = {
     phone: "Phone",
     location: "Location",
     country: "Ecuador",
+    founder: {
+      title: "Who will build your system?",
+      lead: "Oscar Morán, founder of Klyra Works and full-stack developer. Projects, experience and education, all in the portfolio.",
+      cta: "See the portfolio",
+    },
+    sections: "Page sections",
   },
 
   foot: {

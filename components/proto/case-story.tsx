@@ -1,7 +1,8 @@
 "use client"
 
-import { ArrowLeft, Bot, LayoutDashboard, type LucideIcon, RotateCcw, Send, Wallet } from "lucide-react"
+import { Bot, LayoutDashboard, type LucideIcon, RotateCcw, Send, Wallet } from "lucide-react"
 import Link from "next/link"
+import { BackLink } from "./back-link"
 import { type CSSProperties, Fragment, useRef, useState } from "react"
 import { CASE_SLUGS, type CaseSlug } from "./case-meta"
 import { fill } from "./format"
@@ -127,10 +128,7 @@ export function CaseStory({ slug }: { slug: CaseSlug }) {
     <div ref={root}>
       <section className="case-hero" data-chapter={meta.title} aria-labelledby="case-title">
         <div className="wrap">
-          <Link href={`${protoHref(locale)}#casos`} className="text-link" data-in>
-            <ArrowLeft aria-hidden="true" strokeWidth={2} />
-            {s.back}
-          </Link>
+          <BackLink fallback={`${protoHref(locale)}#casos`} data-in />
           <div className="case-hero-grid">
             <div>
               <p className="eyebrow" data-in>
