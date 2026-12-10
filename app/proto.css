@@ -26,7 +26,7 @@
   --on-accent: #0f1219;
   /* Señal: la acción principal y lo que está activo en las pantallas.
    * Siempre con texto de tinta encima (7,9:1); nunca como texto. */
-  --signal: #ff8a00;
+  --signal: #FF8A02;
   --on-signal: #0f1219;
   --shade: #3a4256;
   /* Sombra de las piezas rellenas de acento; en el claro no puede ser tinta */
@@ -2111,6 +2111,98 @@ a.channel-v:hover {
 
 .closing .text-link {
   margin-top: 2rem;
+}
+
+/* Quién construye: una pieza más del sitio (borde y sombra dura), con el
+ * texto a la izquierda para leerse como nota, no como otro titular */
+.founder {
+  margin: 4rem auto 0;
+  max-width: 46rem;
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  padding: 1.5rem;
+  border: 2px solid var(--edge);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 6px 6px 0 var(--shade-ink);
+  text-align: left;
+}
+
+@media (min-width: 48rem) {
+  .founder {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.75rem 2rem;
+  }
+}
+
+.founder-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.founder-lead {
+  margin-top: 0.5rem;
+  max-width: 32rem;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+.founder-cta svg {
+  width: 18px;
+  height: 18px;
+  transition: translate 160ms var(--out);
+}
+
+@media (hover: hover) {
+  .founder-cta:hover svg {
+    translate: 3px 0;
+  }
+}
+
+/* Índice de la home al final del recorrido: número de capítulo y nombre */
+.sections-nav {
+  margin-top: 3.5rem;
+}
+
+.sections-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.sections-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--fg-2);
+  transition:
+    border-color 160ms var(--out),
+    color 160ms var(--out);
+}
+
+.sections-nav a span {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--fg-3);
+}
+
+@media (hover: hover) {
+  .sections-nav a:hover {
+    border-color: var(--edge);
+    color: var(--fg);
+  }
 }
 
 .foot {

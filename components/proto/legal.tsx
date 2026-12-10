@@ -1,7 +1,7 @@
 "use client"
 
-import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
+import { BackLink } from "./back-link"
 import { Fragment, useRef, useState } from "react"
 import type { LegalSection } from "@/components/legal/legal-page"
 import { useI18n } from "./i18n"
@@ -67,10 +67,7 @@ export function LegalView({ current, headline, description, updated, updatedLabe
       <header className="legal-head" data-chapter={t.legal[current].label}>
         <div className="wrap">
           <div className="legal-top" data-in>
-            <Link href={protoHref(locale)} className="text-link">
-              <ArrowLeft aria-hidden="true" strokeWidth={2} />
-              {t.legal.back}
-            </Link>
+            <BackLink fallback={protoHref(locale)} />
             <nav className="legal-docs" aria-label={t.legal.docs}>
               {LEGAL_DOCS.map((d) => (
                 <Link key={d} href={protoHref(locale, d)} aria-current={d === current ? "page" : undefined}>

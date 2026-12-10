@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { LOCALE_COOKIE, locales, type Locale } from "@/lib/i18n/config"
+import { useRouteStack } from "./back-link"
 import { useI18n } from "./i18n"
 import { protoAlternate, protoHref } from "./routes"
 import { ThemeToggle } from "./theme"
@@ -29,6 +30,7 @@ export function Hud() {
   const [contactHere, setContactHere] = useState(true)
   // La cabecera persiste entre rutas: se recalcula al cambiar de página
   const pathname = usePathname()
+  useRouteStack()
 
   useEffect(() => {
     let frame = 0
@@ -78,6 +80,9 @@ export function Hud() {
                 <Link
                   key={l}
                   href={protoAlternate(pathname, l)}
+                  // Cambiar de idioma no es ir a otra página: reemplaza la entrada
+                  // del historial para que "atrás" no devuelva al idioma anterior
+                  replace
                   hrefLang={l}
                   lang={l}
                   className="icon-btn lang-btn"

@@ -3,9 +3,11 @@
 import { Check, Copy, FileDown, Github, Linkedin } from "lucide-react"
 import { type ReactNode, useEffect, useRef, useState } from "react"
 import { profile } from "@/content/profile"
+import { BackLink } from "./back-link"
 import { useI18n } from "./i18n"
 import { EASE, gsap, prefersReducedMotion, useIsoLayoutEffect } from "./motion"
 import { useOpenSheet } from "./profile-sheet"
+import { protoHref } from "./routes"
 
 /*
  * Portafolio de /[lang]/oscarmoran. Comparte colores y fuentes con el
@@ -20,7 +22,7 @@ import { useOpenSheet } from "./profile-sheet"
 
 export function ProfileHero() {
   const root = useRef<HTMLElement>(null)
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const h = t.profile.hero
 
   // Una sola entrada al cargar: el texto sube y la regla se traza
@@ -45,6 +47,7 @@ export function ProfileHero() {
   return (
     <section ref={root} id="inicio" data-chapter={h.chapter} className="pf-hero" aria-labelledby="hero-title">
       <div className="wrap">
+        <BackLink fallback={protoHref(locale)} className="text-link pf-back" data-in />
         <p className="pf-role" data-in>
           {h.role}
         </p>

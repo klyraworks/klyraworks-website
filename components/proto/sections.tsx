@@ -1,6 +1,7 @@
 "use client"
 
 import {
+  ArrowRight,
   Bot,
   Boxes,
   Check,
@@ -553,8 +554,17 @@ export function Process() {
  * ------------------------------------------------------------------ */
 
 export function Closing() {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const c = t.contact
+  const home = protoHref(locale)
+  // Las secciones de la home; desde un caso, el enlace vuelve a la home
+  const sections = [
+    { id: "inicio", label: t.hero.chapter },
+    { id: "problemas", label: t.problems.chapter },
+    { id: "servicios", label: t.services.chapter },
+    { id: "casos", label: t.cases.chapter },
+    { id: "proceso", label: t.process.chapter },
+  ]
   const root = useRef<HTMLElement>(null)
   useHeadingIn(root, (q) => {
     const stamp = q(".stamp")[0]
@@ -623,6 +633,32 @@ export function Closing() {
           ))}
         </ul>
 
+        {/* Quién construye: la pregunta que se hace quien está por contratar */}
+        <aside className="founder" aria-labelledby="founder-title">
+          <div>
+            <h3 id="founder-title" className="founder-title">
+              {c.founder.title}
+            </h3>
+            <p className="founder-lead">{c.founder.lead}</p>
+          </div>
+          <Link href={protoHref(locale, "profile")} className="btn btn-line founder-cta">
+            {c.founder.cta}
+            <ArrowRight strokeWidth={2} aria-hidden="true" />
+          </Link>
+        </aside>
+
+        <nav className="sections-nav" aria-label={c.sections}>
+          <ul>
+            {sections.map(({ id, label }, i) => (
+              <li key={id}>
+                <Link href={`${home}#${id}`}>
+                  <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   )

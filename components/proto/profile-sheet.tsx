@@ -4,7 +4,7 @@ import { ArrowUpRight, X } from "lucide-react"
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from "react"
 import { profile, type SheetProject } from "@/content/profile"
 import { useI18n } from "./i18n"
-import { gsap, prefersReducedMotion } from "./motion"
+import { EASE, gsap, prefersReducedMotion } from "./motion"
 import { COVERS } from "./profile-covers"
 
 /*
@@ -30,6 +30,7 @@ export function ProjectSheet({ children }: { children: ReactNode }) {
   // Se conserva al cerrar para que el contenido no desaparezca durante la salida
   const [current, setCurrent] = useState<SheetProject | null>(null)
   const [openCount, setOpenCount] = useState(0)
+  const intro = useRef<gsap.Context | null>(null)
 
   const open = useCallback((key: SheetProject) => {
     opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
@@ -37,18 +38,52 @@ export function ProjectSheet({ children }: { children: ReactNode }) {
     setOpenCount((n) => n + 1)
   }, [])
 
-  // Se abre después de pintar el contenido nuevo; la portada se arma al abrir
+  // Se abre después de pintar el contenido nuevo. Entrada en tres tiempos:
+  // el panel sube desde la tarjeta, luego su contenido de arriba abajo y,
+  // ya con la portada en su sitio, la portada se arma
   useEffect(() => {
     const el = dialog.current
     if (!el || !current || openCount === 0) return
     if (!el.open) el.showModal()
-    const cover = el.querySelector<HTMLElement>(".cv")
-    if (!cover || prefersReducedMotion()) return
-    const ctx = gsap.context(() => void COVERS[current].build(cover, locale).play(0), cover)
+    if (prefersReducedMotion()) return
+    const q = gsap.utils.selector(el)
+    const cover = q(".cv")[0] as HTMLElement | undefined
+    const ctx = gsap.context(() => {
+      // Valores explícitos: al abrir, CSS aún tiene el panel en opacidad 0.
+      // Sin transición CSS mientras tanto; al final todo vuelve a CSS, que
+      // se encarga de la salida
+      const tl = gsap
+        .timeline({ defaults: { ease: EASE } })
+        .set(el, { transition: "none" })
+        .fromTo(
+          el,
+          { opacity: 0, y: 40, scale: 0.94 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.55, clearProps: "opacity,transform,transition" },
+        )
+        .from(q(".pf-sheet-head > div > *"), { autoAlpha: 0, y: 12, duration: 0.4, stagger: 0.06 }, 0.18)
+        .from(q(".pf-sheet-head .icon-btn"), { autoAlpha: 0, rotate: -90, duration: 0.4 }, 0.25)
+        .from(q(".pf-sheet .pf-cover"), { autoAlpha: 0, y: 16, scale: 0.98, duration: 0.5 }, 0.26)
+        .from(q(".pf-facts > div"), { autoAlpha: 0, y: 12, duration: 0.4, stagger: 0.07 }, 0.34)
+        .from(q(".pf-sheet-link"), { autoAlpha: 0, y: 8, duration: 0.35 }, 0.6)
+      if (cover) tl.add(COVERS[current].build(cover, locale).play(0), 0.5)
+    }, el)
+    intro.current = ctx
     return () => ctx.revert()
   }, [current, openCount, locale])
 
-  const close = () => dialog.current?.close()
+  // Cerrada a media entrada: se quita la animación al instante y CSS hace la
+  // salida. Se hace al pedir el cierre, sin esperar al evento close
+  const stopIntro = () => {
+    intro.current?.revert()
+    intro.current = null
+    // GSAP deja translate/scale en "none" en línea; el <dialog> no tiene
+    // estilos propios en línea, así que se limpian todos
+    if (dialog.current) gsap.set(dialog.current, { clearProps: "all" })
+  }
+  const close = () => {
+    stopIntro()
+    dialog.current?.close()
+  }
 
   const item = current ? p.items[current] : null
   const Cover = current ? COVERS[current].View : null
@@ -61,7 +96,11 @@ export function ProjectSheet({ children }: { children: ReactNode }) {
         ref={dialog}
         className="pf-sheet"
         aria-labelledby="pf-sheet-title"
-        onClose={() => opener.current?.focus()}
+        onCancel={stopIntro}
+        onClose={() => {
+          stopIntro()
+          opener.current?.focus()
+        }}
         // Clic en el fondo (fuera del panel): el objetivo es el propio <dialog>
         onClick={(e) => {
           if (e.target === e.currentTarget) close()
