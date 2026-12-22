@@ -68,8 +68,6 @@ export function Hud() {
   const portfolio = pathname === protoHref(locale, "profile")
   // Fuera de la home y el portafolio, el menú lleva a las secciones de la home
   const here = portfolio || pathname === home
-  // En los casos el menú inferior es el índice de sus partes (case-story)
-  const inCase = pathname.startsWith(protoHref(locale, { case: "" }))
   const links = portfolio ? [
     ["inicio", t.profile.hero.chapter, Home],
     ["proyectos", t.profile.projects.chapter, LayoutGrid],
@@ -146,7 +144,8 @@ export function Hud() {
         window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
         document.querySelector<HTMLElement>("main")?.focus({ preventScroll: true })
       }}><ArrowUp /></button>}
-    {!inCase && (
+    {/* En los casos lo sustituye el índice de partes: lo oculta el CSS, porque
+        con la ruta reescrita (/en/cases) el servidor no ve el mismo pathname */}
       <nav className="mobile-dock" aria-label={es ? "Secciones" : "Sections"}>
         {links.map(([id, label, Icon]) => (
           <Link key={id} href={here ? `#${id}` : `${home}#${id}`} aria-current={here && chapter === (id === "casos" ? t.cases.chapter : label) ? "location" : undefined}>
@@ -154,7 +153,6 @@ export function Hud() {
           </Link>
         ))}
       </nav>
-    )}
     </>
   )
 }
