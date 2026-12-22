@@ -48,7 +48,7 @@ const en: Dictionary = {
     secondaryCta: "Message us on WhatsApp",
     meta: "Free initial consultation · Monday to Friday, 8:00 am – 6:00 pm",
     preview: {
-      caption: "This is how El Restaurador, one of our projects, works",
+      caption: "How El Restaurador worked",
       chat: {
         botName: "El Restaurador",
         botStatus: "bot",
@@ -118,12 +118,12 @@ const en: Dictionary = {
     items: {
       restaurador: {
         title: "El Restaurador",
-        kind: "Management system for an auto repair shop",
+        kind: "System for a three-wheeler repair shop",
         problem:
           "The shop's services and payments were written down by hand, and it was hard to know what had been done to each vehicle and what was still unpaid.",
         solution:
           "A Telegram bot to log every service from a phone, plus a web admin panel to review the history and keep track of payments.",
-        result: "All of the shop's information in one place, available at any time.",
+        result: "The shop kept records and payments in one place. The system was in use and is now offline.",
         stack: ["Next.js", "PostgreSQL", "Python", "Telegram API"],
         preview: {
           label: "Sample view of the El Restaurador admin panel",

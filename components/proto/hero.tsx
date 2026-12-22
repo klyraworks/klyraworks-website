@@ -134,6 +134,16 @@ export function Hero() {
 
         {/* Ilustración: un mismo negocio en el monitor, la tablet y el celular */}
         <div className="devices" aria-hidden="true" data-in>
+          <svg className="hello" viewBox="0 0 140 125" fill="currentColor">
+            <path d="M28 10h65q23 0 23 23v42q0 22-23 22H55l-25 19V97Q6 97 6 75V33Q6 10 28 10" />
+            <g stroke="var(--on-signal)" strokeWidth="7" strokeLinecap="round" fill="none">
+              <path d="M45 39v9m32-9v9M37 60c9 23 39 23 48 0" />
+            </g>
+          </svg>
+          <svg className="glints" viewBox="0 0 90 70" fill="currentColor">
+            <path d="M30 0Q33 27 60 30Q33 33 30 60Q27 33 0 30Q27 27 30 0" />
+            <path fill="var(--accent)" d="M72 33Q74 49 90 51Q74 53 72 69Q70 53 54 51Q70 49 72 33" />
+          </svg>
           <div className="dev mon">
             <div className="mon-screen">
               <div className="dash-side">

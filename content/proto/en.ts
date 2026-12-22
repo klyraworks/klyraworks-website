@@ -151,12 +151,70 @@ const en: ProtoDict = {
   cases: {
     chapter: "Case studies",
     eyebrow: "Case studies",
-    title: "This is already **working**",
-    lead: "Two systems we built to solve specific problems. Each case has its own page with the full walkthrough, scene by scene.",
+    title: "Custom **systems**",
+    lead: "From garage service records to personal finances. Explore all three projects.",
     facts: { problem: "Problem", solution: "Solution", result: "Result" },
     tech: "Technologies",
     cta: "See the full case",
+    brief: {
+      supermoto: "Mechanics logged each service on Telegram and customers looked up their motorbike's history by plate.",
+      "el-restaurador": "Mechanics logged each job on Telegram and the owner checked records and payments on a dashboard. Now offline.",
+      finanzas: "You write to it like a person and the bot logs the expense, categorizes it and tells you your total so far.",
+    },
     items: {
+      supermoto: {
+        title: "Super Moto",
+        kind: "System for a motorbike repair shop",
+        problem: "The shop needed to log its services, keep track of them and let each customer look up their motorbike's history.",
+        solution: "A Telegram bot to log services, a portal where customers search by plate and a web dashboard for the owner.",
+        result: "The system ran at the shop in August 2026 and is now offline.",
+        stack: ["Next.js", "PostgreSQL", "Python", "Telegram API"],
+        headline: "Super **Moto**",
+        flow: ["Telegram", "Bot", "Dashboard and portal"],
+        scenes: {
+          bot: {
+            label: "The bot",
+            title: "One service, one **message**",
+            sub: "The mechanic sent the plate, the total, the balance due and the job. The bot worked out how much had been paid.",
+            steps: ["The bot shows the format", "The mechanic sends the service in one message", "It's logged with its balance"],
+            viz: {
+              name: "Shop bot",
+              ask: "Send me the service",
+              hint: "plate · total · due · job",
+              message: "ABC-123 35 10p oil and filter change",
+              typing: "ABC-123 35 10p oil and…",
+              ok: "Logged: $25.00 paid, $10.00 due",
+            },
+          },
+          escaneo: {
+            label: "The customer",
+            title: "The history, by **plate**",
+            sub: "Customers could see what was done to their motorbike and when. Amounts and balances never appeared on the portal.",
+            steps: ["The customer opens the portal with a QR code", "Types in their motorbike's plate", "And sees the date and details of each service"],
+            viz: {
+              sign: "Super Moto",
+              scan: "Scan me",
+              scanLine: "Search by your plate",
+              phone: "History · ABC-123",
+              done: "Complete",
+            },
+          },
+          panel: {
+            label: "The dashboard",
+            title: "A **dashboard** for the owner",
+            sub: "It brought services, customers and vehicles together. Only the owner and managers could sign in.",
+            steps: ["Services and history by period", "And outstanding balances, in plain sight"],
+            viz: {
+              label: "Shop dashboard",
+              services: "Services",
+              owed: "Owed",
+              days: ["M", "T", "W", "T", "F", "S", "S"],
+              debt: "Battery replacement",
+              debtLine: "ABC-123 · pending",
+            },
+          },
+        },
+      },
       "el-restaurador": {
         ...pick(main.cases.items.restaurador),
         headline: "El **Restaurador**",
@@ -183,7 +241,7 @@ const en: ProtoDict = {
           bot: {
             label: "The bot",
             title: "A bot in an app they **already use**",
-            sub: "The mechanic logs each job with a Telegram message, from the phone they already carry. No new apps to learn.",
+            sub: "Mechanics logged each job with a Telegram message from their phones.",
             steps: ["The bot asks for the job details", "The mechanic sends them in one message", "It's logged instantly"],
             viz: {
               name: "Shop bot",
@@ -197,7 +255,7 @@ const en: ProtoDict = {
           historial: {
             label: "The history",
             title: "Every job is **on record**",
-            sub: "Each service is saved with its date, mileage and amount. The customer gets an answer in seconds.",
+            sub: "Each service was saved with its date, mileage and amount. The shop could answer customers in seconds.",
             steps: ["The customer asks", "Their vehicle's history comes up", "Along with the date of their next service"],
             viz: {
               ask: "What did you do to my bike?",
@@ -214,7 +272,7 @@ const en: ProtoDict = {
             label: "The customer",
             note: "Proposed extension",
             title: "Your customer **scans**",
-            sub: "With a QR code in the shop, customers check their vehicle's history without asking anyone. It's an extension we're proposing; it isn't in the system yet.",
+            sub: "We proposed QR codes for customers to check their vehicle history. This feature was never implemented.",
             steps: ["A QR code on the shop wall", "The customer scans it with their phone", "And sees their full history"],
             viz: {
               sign: "Your shop",
@@ -227,7 +285,7 @@ const en: ProtoDict = {
           panel: {
             label: "The dashboard",
             title: "A **dashboard** for the owner",
-            sub: "The owner reviews services, payments and pending jobs on a web dashboard, from anywhere.",
+            sub: "The owner could check services, payments and outstanding balances on the web dashboard.",
             steps: ["Services and payments for the week", "And what's still owed, in plain sight"],
             viz: {
               label: "Shop dashboard",
@@ -300,6 +358,40 @@ const en: ProtoDict = {
         },
       },
     },
+  },
+
+  webs: {
+    chapter: "Sites",
+    eyebrow: "Published websites",
+    title: "See them **online**",
+    lead: "The screens are captures of the real sites. Open them and try them out.",
+    pause: "Pause animation",
+    play: "Play animation",
+    sent: "Order ready to send",
+    hydro: {
+      kind: "Gel blaster shop, Machala, Ecuador",
+      name: "Hydro Blast",
+      text: "Customers choose from the catalog and the order reaches the shop's WhatsApp already written, with models, colors and total.",
+    },
+    folio: {
+      kind: "Developer portfolio",
+      name: "Oscar Morán",
+      text: "Interactive projects, experience and education. In Spanish or English, with a light or dark theme.",
+      cta: "See the portfolio",
+    },
+  },
+
+  reviews: {
+    chapter: "Reviews",
+    eyebrow: "Google reviews",
+    title: "What **clients** say",
+    stars: "{n} out of 5 stars",
+    one: "{n} review on Google",
+    many: "{n} reviews on Google",
+    write: "Write a review",
+    read: "See on Google Maps",
+    hint: "You need a Google account to write one.",
+    empty: "There are no written reviews yet. If we have worked together, yours can be the first.",
   },
 
   process: {
@@ -405,8 +497,8 @@ const en: ProtoDict = {
       items: {
         "el-restaurador": {
           name: "El Restaurador",
-          meta: "Bot and dashboard for a garage · 2025 – now",
-          summary: "Mechanics log every job from Telegram, customers check their vehicle's history and the owner sees everything in one dashboard.",
+          meta: "Garage bot and dashboard · Retired",
+          summary: "The system was used in the shop and is now offline. Mechanics logged jobs in Telegram and the owner tracked payments on a dashboard.",
           stack: ["Python", "Next.js", "Railway", "Telegram API", "Claude"],
           // The bot's real message and reply (service #534) and that week's export
           cover: {

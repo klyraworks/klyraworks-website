@@ -2,10 +2,10 @@
 
 import Link from "next/link"
 import { BackLink } from "./back-link"
-import { Fragment, useRef, useState } from "react"
+import { Fragment, useRef } from "react"
 import type { LegalSection } from "@/components/legal/legal-page"
 import { useI18n } from "./i18n"
-import { captionHide, captionIn, EASE, gsap, prefersReducedMotion, ScrollTrigger, useIsoLayoutEffect } from "./motion"
+import { captionHide, captionIn, EASE, gsap, prefersReducedMotion, useIsoLayoutEffect } from "./motion"
 import { protoHref } from "./routes"
 import { Words } from "./words"
 
@@ -26,31 +26,17 @@ type Props = {
 const pad = (n: number) => String(n).padStart(2, "0")
 
 /**
- * Página legal del prototipo: lectura tranquila. El índice queda fijo en
- * escritorio y marca la sección que se está leyendo. Solo el título entra
- * animado; el texto está quieto desde el principio.
+ * Índice desplegable para consultar cualquier apartado sin depender de la altura de la pantalla.
  */
 export function LegalView({ current, headline, description, updated, updatedLabel, sections }: Props) {
   const { t, locale } = useI18n()
   const root = useRef<HTMLDivElement>(null)
-  const [active, setActive] = useState(-1)
 
   useIsoLayoutEffect(() => {
     const el = root.current
     if (!el) return
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(el)
-      q(".legal-sec").forEach((sec, i) => {
-        ScrollTrigger.create({
-          trigger: sec,
-          start: "top 40%",
-          end: "bottom 40%",
-          onToggle: (self) => {
-            if (self.isActive) setActive(i)
-          },
-        })
-      })
-
       if (prefersReducedMotion()) return
       const h1 = q("h1")[0]
       captionHide(h1)
@@ -90,17 +76,19 @@ export function LegalView({ current, headline, description, updated, updatedLabe
 
       <div className="wrap legal-body">
         <nav className="legal-toc" aria-labelledby="legal-toc-t">
-          <h2 id="legal-toc-t">{t.legal.toc}</h2>
+          <details>
+          <summary id="legal-toc-t">{t.legal.toc}</summary>
           <ol>
             {sections.map((s, i) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} aria-current={i === active ? "true" : undefined}>
+                <a href={`#${s.id}`}>
                   <b aria-hidden="true">{pad(i + 1)}</b>
                   {s.title}
                 </a>
               </li>
             ))}
           </ol>
+          </details>
         </nav>
 
         <div className="legal-prose">

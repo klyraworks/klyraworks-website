@@ -9,7 +9,7 @@ const email = (
 
 /** `termsHref` cambia en el prototipo, que tiene sus propias páginas legales. */
 export const privacyDoc = (termsHref: string = localizedPath("terms", "en")): LegalDocument => ({
-  updated: "2026-11-29",
+  updated: "2026-12-22",
   sections: [
     {
       id: "who-we-are",
@@ -103,6 +103,7 @@ export const privacyDoc = (termsHref: string = localizedPath("terms", "en")): Le
             work with providers that apply appropriate security and confidentiality measures.
           </p>
           <p>
+            The reviews we show are public on Google Maps; our server fetches them and we send Google no data about your visit. Google’s privacy policy applies if you open the links to Google.
             If you write to us on WhatsApp, that conversation is also governed by WhatsApp&apos;s own terms and
             privacy policy.
           </p>

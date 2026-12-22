@@ -5,7 +5,7 @@ import { localizedPath } from "@/lib/i18n/routes"
 
 /** `privacyHref` cambia en el prototipo, que tiene sus propias páginas legales. */
 export const terminosDoc = (privacyHref: string = localizedPath("privacy", "es")): LegalDocument => ({
-  updated: "2026-11-29",
+  updated: "2026-12-22",
   sections: [
     {
       id: "objeto",
@@ -66,6 +66,10 @@ export const terminosDoc = (privacyHref: string = localizedPath("privacy", "es")
             oferta vinculante.
           </p>
           <p>
+            Los casos describen proyectos en el momento de su entrega o uso. Las animaciones son recreaciones
+            ilustrativas. Las funciones y la disponibilidad actual de cada sitio o sistema pueden variar.
+          </p>
+          <p>
             Las cotizaciones y propuestas que te enviemos tampoco nos obligan por sí solas: cada proyecto se formaliza
             en un contrato aparte, que es el que fija el alcance, los plazos, el precio y las condiciones de entrega.
           </p>
@@ -77,7 +81,7 @@ export const terminosDoc = (privacyHref: string = localizedPath("privacy", "es")
       title: "Enlaces externos",
       content: (
         <p>
-          El sitio incluye enlaces a servicios de terceros, como WhatsApp e Instagram. Al usarlos sales de nuestro
+          El sitio incluye enlaces a servicios de terceros, como WhatsApp, Instagram, Google Maps y los sitios de nuestros clientes. Al usarlos sales de nuestro
           sitio y pasan a aplicarse las condiciones y políticas de privacidad de cada servicio, sobre las que no
           tenemos control.
         </p>

@@ -1,6 +1,6 @@
 "use client"
 
-import { Bot, LayoutDashboard, type LucideIcon, RotateCcw, Send, Wallet } from "lucide-react"
+import { Bot, House, LayoutDashboard, type LucideIcon, RotateCcw, Send, Wallet } from "lucide-react"
 import Link from "next/link"
 import { BackLink } from "./back-link"
 import { type CSSProperties, Fragment, useRef, useState } from "react"
@@ -9,13 +9,14 @@ import { fill } from "./format"
 import { useI18n } from "./i18n"
 import { EASE, captionHide, captionIn, gsap, prefersReducedMotion, ScrollTrigger, useHeadingIn, useIsoLayoutEffect } from "./motion"
 import { protoHref } from "./routes"
-import { type Scene, type SceneText, TALLER } from "./scenes"
+import { type Scene, type SceneText, SUPERMOTO, TALLER, TallerCase } from "./scenes"
 import { FINANZAS } from "./scenes-finanzas"
 import { CaseFacts } from "./sections"
 import { Words } from "./words"
 
-const SCENES: Record<CaseSlug, Scene[]> = { "el-restaurador": TALLER, finanzas: FINANZAS }
+const SCENES: Record<CaseSlug, Scene[]> = { supermoto: SUPERMOTO, finanzas: FINANZAS, "el-restaurador": TALLER }
 const FLOW_ICONS: Record<CaseSlug, LucideIcon[]> = {
+  supermoto: [Send, Bot, LayoutDashboard],
   "el-restaurador": [Send, Bot, LayoutDashboard],
   finanzas: [Send, Bot, Wallet],
 }
@@ -35,7 +36,7 @@ export function CaseStory({ slug }: { slug: CaseSlug }) {
   const texts: Record<string, SceneText> = meta.scenes
   const scenes = SCENES[slug].map((scene) => ({ ...scene, ...texts[scene.id] }))
   const icons = FLOW_ICONS[slug]
-  const other = CASE_SLUGS.find((c) => c !== slug)!
+  const other = CASE_SLUGS[(CASE_SLUGS.indexOf(slug) + 1) % CASE_SLUGS.length]
 
   const root = useRef<HTMLDivElement>(null)
   const index = useRef<HTMLElement>(null)
@@ -184,6 +185,11 @@ export function CaseStory({ slug }: { slug: CaseSlug }) {
 
       <nav ref={index} className="index" aria-label={s.index}>
         <div className="wrap">
+          {/* En el celular este índice es el menú inferior: también lleva al inicio */}
+          <Link href={protoHref(locale)} className="index-home">
+            <House aria-hidden="true" />
+            {t.hero.chapter}
+          </Link>
           <ol style={{ "--n": scenes.length } as CSSProperties}>
             {scenes.map((sc, i) => (
               <li key={sc.id}>
@@ -209,7 +215,7 @@ export function CaseStory({ slug }: { slug: CaseSlug }) {
         </div>
       </nav>
 
-      <div>
+      <TallerCase.Provider value={slug === "supermoto" ? slug : "el-restaurador"}>
         {scenes.map((sc, i) => (
           <section
             key={sc.id}
@@ -250,7 +256,7 @@ export function CaseStory({ slug }: { slug: CaseSlug }) {
             </div>
           </section>
         ))}
-      </div>
+      </TallerCase.Provider>
 
       <NextCase slug={other} />
     </div>

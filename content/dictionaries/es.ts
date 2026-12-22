@@ -49,7 +49,7 @@ const es = {
     secondaryCta: "Escribir por WhatsApp",
     meta: "Consultoría inicial gratuita · Atención de lunes a viernes, 8:00–18:00",
     preview: {
-      caption: "Así funciona El Restaurador, uno de nuestros proyectos",
+      caption: "Así funcionaba El Restaurador, uno de nuestros proyectos",
       chat: {
         botName: "El Restaurador",
         botStatus: "bot",
@@ -119,12 +119,12 @@ const es = {
     items: {
       restaurador: {
         title: "El Restaurador",
-        kind: "Sistema de gestión para taller",
+        kind: "Sistema para un taller de tricimotos",
         problem:
           "Los servicios y pagos del taller se anotaban a mano, y costaba saber qué se había hecho a cada vehículo y qué faltaba cobrar.",
         solution:
           "Un bot de Telegram para registrar cada servicio desde el celular y un panel web de administración para revisar el historial y controlar los pagos.",
-        result: "Toda la información del taller en un solo lugar, disponible en cualquier momento.",
+        result: "El taller reunió los historiales y pagos en un solo lugar. El sistema estuvo en uso y ya no está activo.",
         stack: ["Next.js", "PostgreSQL", "Python", "Telegram API"],
         preview: {
           label: "Vista de ejemplo del panel de administración de El Restaurador",

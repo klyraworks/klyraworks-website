@@ -1,7 +1,7 @@
 "use client"
 
 import { Bell, Bot, Check, ChevronLeft, CircleDollarSign, LayoutGrid, Send, Timer, TriangleAlert, User, Wrench } from "lucide-react"
-import type { ReactNode } from "react"
+import { createContext, type ReactNode, useContext } from "react"
 import { FakeQr, Moto } from "./art"
 import { useI18n } from "./i18n"
 import { EASE, countTo, gsap } from "./motion"
@@ -24,7 +24,9 @@ export type Scene = {
 
 export type SceneText = { label: string; title: string; sub: string; note?: string; steps: readonly string[] }
 
-const useTaller = () => useI18n().t.cases.items["el-restaurador"].scenes
+/** Los dos talleres comparten dibujos; los textos son los del caso abierto. */
+export const TallerCase = createContext<"el-restaurador" | "supermoto">("el-restaurador")
+const useTaller = () => useI18n().t.cases.items[useContext(TallerCase)].scenes
 
 export const sel = (root: HTMLElement) => gsap.utils.selector(root)
 
@@ -42,7 +44,7 @@ export function TelegramBadge() {
 /* ---------------------------------------------------------------- Problema */
 
 function ProblemaView() {
-  const v = useTaller().problema.viz
+  const v = useI18n().t.cases.items["el-restaurador"].scenes.problema.viz
   return (
     <>
       <Moto className="abs" style={{ left: "6cqw", top: "5cqw", width: "70cqw" }} />
@@ -185,7 +187,7 @@ export function buildChat(root: HTMLElement, replies: string[]) {
 /* ---------------------------------------------------------------- Historial */
 
 function HistorialView() {
-  const v = useTaller().historial.viz
+  const v = useI18n().t.cases.items["el-restaurador"].scenes.historial.viz
   return (
     <>
       <div className="abs ask" style={{ left: "4cqw", top: "2cqw" }}>
@@ -320,7 +322,7 @@ const BARS = [44, 60, 52, 76, 66, 94, 56]
 
 export function PanelView() {
   const { t } = useI18n()
-  const v = t.cases.items["el-restaurador"].scenes.panel.viz
+  const v = useTaller().panel.viz
   return (
     <div className="card dash" style={{ left: "2cqw", top: "3cqw", width: "94cqw", height: "116cqw" }}>
       <div className="side">
@@ -406,3 +408,5 @@ export const TALLER: Scene[] = [
   { id: "escaneo", View: EscaneoView, build: buildEscaneo },
   { id: "panel", View: PanelView, build: buildPanel },
 ]
+
+export const SUPERMOTO = TALLER.filter(({ id }) => id === "bot" || id === "escaneo" || id === "panel")
