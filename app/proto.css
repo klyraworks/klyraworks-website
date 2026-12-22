@@ -2546,6 +2546,9 @@ a.channel-v:hover {
     background: var(--surface);
     backdrop-filter: none;
   }
+  body:has(.index) .mobile-dock {
+    display: none;
+  }
   .index .wrap {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
