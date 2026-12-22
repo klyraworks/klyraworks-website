@@ -3,7 +3,7 @@
  * textos (que salen del diccionario del sitio actual) están en content/proto.
  * Módulo sin "use client": la página (servidor) lo usa en generateStaticParams.
  */
-export const CASE_SLUGS = ["el-restaurador", "finanzas"] as const
+export const CASE_SLUGS = ["supermoto", "finanzas", "el-restaurador"] as const
 
 export type CaseSlug = (typeof CASE_SLUGS)[number]
 

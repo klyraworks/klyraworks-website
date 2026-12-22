@@ -11,6 +11,7 @@ import { htmlLang, isLocale, locales } from "@/lib/i18n/config"
 import { getDictionary } from "@/lib/i18n/get-dictionary"
 import { buildPageMetadata, siteUrl } from "@/lib/seo/metadata"
 import "../proto.css"
+import "../proof.css"
 
 /* Tipografías de los vídeos de Klyra Works (OFL 1.1), servidas en local. */
 const display = localFont({

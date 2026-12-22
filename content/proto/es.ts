@@ -166,12 +166,71 @@ const es = {
   cases: {
     chapter: "Casos reales",
     eyebrow: "Casos reales",
-    title: "Esto ya está **funcionando**",
-    lead: "Dos sistemas que construimos para resolver problemas concretos. Cada caso tiene su página con el recorrido completo, escena por escena.",
+    title: "Sistemas **a medida**",
+    lead: "Del registro de servicios en un taller a las finanzas personales. Explora los tres proyectos.",
     facts: { problem: "Problema", solution: "Solución", result: "Resultado" },
     tech: "Tecnologías",
     cta: "Ver el caso completo",
+    brief: {
+      supermoto: "Los mecánicos registraban cada servicio por Telegram y los clientes consultaban el historial de su moto con la placa.",
+      "el-restaurador": "Los mecánicos registraban cada trabajo por Telegram y el dueño revisaba historiales y pagos en un panel. Ya no está activo.",
+      finanzas: "Le escribes como a una persona y el bot registra el gasto, lo clasifica y te dice cuánto llevas.",
+    },
     items: {
+      // Funciones según el contrato (Anexo A). Sus datos operativos son confidenciales: los dibujos usan ejemplos
+      supermoto: {
+        title: "Super Moto",
+        kind: "Sistema para un taller de motos",
+        problem: "El taller necesitaba registrar sus servicios, darles seguimiento y permitir que cada cliente consultara el historial de su moto.",
+        solution: "Un bot de Telegram para registrar los servicios, un portal de consulta por placa para los clientes y un panel web para el dueño.",
+        result: "El sistema funcionó en el taller en agosto de 2026 y ya no está activo.",
+        stack: ["Next.js", "PostgreSQL", "Python", "Telegram API"],
+        headline: "Super **Moto**",
+        flow: ["Telegram", "Bot", "Panel y portal"],
+        scenes: {
+          bot: {
+            label: "El bot",
+            title: "Un servicio, un **mensaje**",
+            sub: "El mecánico enviaba la placa, el total, lo pendiente y el trabajo. El bot calculaba cuánto se había pagado.",
+            steps: ["El bot indica el formato", "El mecánico envía el servicio en un mensaje", "Queda registrado con su saldo"],
+            viz: {
+              name: "Bot del taller",
+              ask: "Envíame el servicio",
+              hint: "placa · total · pendiente · trabajo",
+              message: "ABC-123 35 10p cambio de aceite y filtro",
+              typing: "ABC-123 35 10p cambio…",
+              ok: "Registrado: $25,00 pagados, $10,00 pendientes",
+            },
+          },
+          escaneo: {
+            label: "El cliente",
+            title: "El historial, con la **placa**",
+            sub: "Cada cliente podía ver qué se le hizo a su moto y cuándo. Los montos y saldos nunca aparecían en el portal.",
+            steps: ["El cliente abre el portal con un código QR", "Escribe la placa de su moto", "Y ve la fecha y el detalle de cada servicio"],
+            viz: {
+              sign: "Super Moto",
+              scan: "Escanea",
+              scanLine: "Consulta con tu placa",
+              phone: "Historial · ABC-123",
+              done: "Completo",
+            },
+          },
+          panel: {
+            label: "El panel",
+            title: "Un **panel** para el dueño",
+            sub: "Reunía servicios, clientes y vehículos. Solo el dueño y los encargados podían entrar.",
+            steps: ["Servicios e historial por período", "Y los saldos pendientes, a la vista"],
+            viz: {
+              label: "Panel del taller",
+              services: "Servicios",
+              owed: "Por cobrar",
+              days: ["L", "M", "X", "J", "V", "S", "D"],
+              debt: "Cambio de batería",
+              debtLine: "ABC-123 · pendiente",
+            },
+          },
+        },
+      },
       "el-restaurador": {
         ...pick(main.cases.items.restaurador),
         headline: "El **Restaurador**",
@@ -198,7 +257,7 @@ const es = {
           bot: {
             label: "El bot",
             title: "Un bot en una app que **ya tienen**",
-            sub: "El mecánico registra cada trabajo con un mensaje de Telegram, desde el celular que ya usa. Sin apps nuevas que aprender.",
+            sub: "El mecánico registraba cada trabajo con un mensaje de Telegram desde su celular.",
             steps: ["El bot pide los datos del trabajo", "El mecánico los envía en un mensaje", "Queda registrado al instante"],
             viz: {
               name: "Bot del taller",
@@ -212,7 +271,7 @@ const es = {
           historial: {
             label: "El historial",
             title: "Cada trabajo queda **registrado**",
-            sub: "Cada servicio se guarda con fecha, kilometraje y monto. La respuesta al cliente sale en segundos.",
+            sub: "Cada servicio quedaba registrado con fecha, kilometraje y monto. El taller podía responder al cliente en segundos.",
             steps: ["El cliente pregunta", "Aparece el historial de su vehículo", "Y la fecha de su próximo mantenimiento"],
             viz: {
               ask: "¿Qué le hicieron a mi moto?",
@@ -229,7 +288,7 @@ const es = {
             label: "El cliente",
             note: "Propuesta de ampliación",
             title: "Tu cliente **escanea**",
-            sub: "Con un código QR en el taller, el cliente consulta el historial de su vehículo sin preguntar a nadie. Es una ampliación que proponemos, todavía no está en el sistema.",
+            sub: "Propusimos que los clientes consultaran su historial con un código QR. Esta función no llegó a implementarse.",
             steps: ["Un código QR en la pared del taller", "El cliente lo escanea con su celular", "Y ve su historial completo"],
             viz: {
               sign: "Tu taller",
@@ -242,7 +301,7 @@ const es = {
           panel: {
             label: "El panel",
             title: "Un **panel** para el dueño",
-            sub: "El dueño revisa servicios, cobros y pendientes en un panel web, desde cualquier lugar.",
+            sub: "El dueño podía consultar los servicios, los cobros y los pagos pendientes desde el panel web.",
             steps: ["Servicios y cobros de la semana", "Y lo que falta cobrar, a la vista"],
             viz: {
               label: "Panel del taller",
@@ -316,6 +375,40 @@ const es = {
         },
       },
     },
+  },
+
+  webs: {
+    chapter: "Webs",
+    eyebrow: "Sitios publicados",
+    title: "Míralos **en línea**",
+    lead: "Las pantallas son capturas de los sitios reales. Ábrelos y pruébalos.",
+    pause: "Pausar animación",
+    play: "Reproducir animación",
+    sent: "Pedido listo para enviar",
+    hydro: {
+      kind: "Tienda de réplicas de hidrogel, Machala",
+      name: "Hydro Blast",
+      text: "El cliente elige en el catálogo y el pedido llega escrito al WhatsApp de la tienda, con modelos, colores y total.",
+    },
+    folio: {
+      kind: "Portafolio de desarrollo",
+      name: "Oscar Morán",
+      text: "Proyectos interactivos, experiencia y formación. En español o en inglés, con tema claro u oscuro.",
+      cta: "Ver el portafolio",
+    },
+  },
+
+  reviews: {
+    chapter: "Reseñas",
+    eyebrow: "Reseñas en Google",
+    title: "Lo que dicen **los clientes**",
+    stars: "{n} de 5 estrellas",
+    one: "{n} reseña en Google",
+    many: "{n} reseñas en Google",
+    write: "Escribir una reseña",
+    read: "Ver en Google Maps",
+    hint: "Para escribirla necesitas una cuenta de Google.",
+    empty: "Todavía no hay reseñas con texto. Si trabajamos juntos, la tuya puede ser la primera.",
   },
 
   process: {
@@ -421,8 +514,8 @@ const es = {
       items: {
         "el-restaurador": {
           name: "El Restaurador",
-          meta: "Bot y panel para un taller · 2025 – hoy",
-          summary: "Los mecánicos registran cada trabajo desde Telegram, el cliente consulta el historial de su vehículo y el dueño ve todo en un panel.",
+          meta: "Bot y panel para un taller · Fuera de servicio",
+          summary: "El sistema estuvo en uso y ya no está activo. Los mecánicos registraban trabajos en Telegram y el dueño revisaba los pagos en un panel.",
           stack: ["Python", "Next.js", "Railway", "Telegram API", "Claude"],
           // Mensaje y respuesta reales del bot (servicio #534) y la exportación de esa semana
           cover: {

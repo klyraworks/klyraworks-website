@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowUp, Home, LayoutGrid, BriefcaseBusiness, Globe, Mail } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
@@ -25,6 +26,7 @@ export function Hud() {
   const { t, locale } = useI18n()
   const home = protoHref(locale)
   const bar = useRef<HTMLElement>(null)
+  const [up, setUp] = useState(false)
   const [chapter, setChapter] = useState(t.hero.chapter)
   // La home y los casos terminan en #contacto; las páginas legales no
   const [contactHere, setContactHere] = useState(true)
@@ -41,7 +43,8 @@ export function Hud() {
       const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
       if (bar.current) bar.current.style.transform = `scaleX(${p})`
 
-      const line = window.innerHeight * 0.4
+      setUp(window.scrollY > 400)
+      const line = window.innerHeight * (0.4 + 0.6 * Math.pow(p, 12))
       let current = t.hero.chapter
       document.querySelectorAll<HTMLElement>("[data-chapter]").forEach((el) => {
         if (el.getBoundingClientRect().top <= line) current = el.dataset.chapter || current
@@ -61,13 +64,42 @@ export function Hud() {
     }
   }, [pathname, t])
 
+  const es = locale === "es"
+  const portfolio = pathname === protoHref(locale, "profile")
+  // Fuera de la home y el portafolio, el menú lleva a las secciones de la home
+  const here = portfolio || pathname === home
+  // En los casos el menú inferior es el índice de sus partes (case-story)
+  const inCase = pathname.startsWith(protoHref(locale, { case: "" }))
+  const links = portfolio ? [
+    ["inicio", t.profile.hero.chapter, Home],
+    ["proyectos", t.profile.projects.chapter, LayoutGrid],
+    ["experiencia", t.profile.jobs.chapter, BriefcaseBusiness],
+    ["contacto", t.profile.contact.chapter, Mail],
+  ] as const : [
+    ["inicio", t.hero.chapter, Home],
+    ["servicios", t.services.chapter, LayoutGrid],
+    ["casos", es ? "Casos" : "Cases", BriefcaseBusiness],
+    ["webs", t.webs.chapter, Globe],
+    ["contacto", t.contact.chapter, Mail],
+  ] as const
+  const topLabel = es ? "Volver arriba" : "Back to top"
+
   return (
+    <>
     <header className="hud">
       <div className="wrap hud-in">
         <Link href={home} className="logo" aria-label={t.hud.home}>
           <span className="logo-mark" aria-hidden="true" />
           <span className="logo-name">KLYRA WORKS</span>
         </Link>
+        {pathname === home && (
+          <nav className="home-links">
+            <a href="#servicios" aria-current={chapter === t.services.chapter ? "location" : undefined}>{t.services.chapter}</a>
+            <a href="#casos" aria-current={chapter === t.cases.chapter ? "location" : undefined}>{t.cases.chapter}</a>
+            <a href="#webs" aria-current={chapter === t.webs.chapter ? "location" : undefined}>{t.webs.chapter}</a>
+            <a href="#proceso" aria-current={chapter === t.process.chapter ? "location" : undefined}>{t.process.chapter}</a>
+          </nav>
+        )}
         <div className="hud-right">
           <span className="hud-chapter" aria-hidden="true">
             {chapter}
@@ -109,5 +141,20 @@ export function Hud() {
         </div>
       </div>
     </header>
+    {up && <button type="button" className="to-top" title={topLabel} aria-label={topLabel}
+      onClick={() => {
+        window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })
+        document.querySelector<HTMLElement>("main")?.focus({ preventScroll: true })
+      }}><ArrowUp /></button>}
+    {!inCase && (
+      <nav className="mobile-dock" aria-label={es ? "Secciones" : "Sections"}>
+        {links.map(([id, label, Icon]) => (
+          <Link key={id} href={here ? `#${id}` : `${home}#${id}`} aria-current={here && chapter === (id === "casos" ? t.cases.chapter : label) ? "location" : undefined}>
+            {id === "inicio" && here && up ? <><ArrowUp aria-hidden="true" />{es ? "Arriba" : "Top"}</> : <><Icon aria-hidden="true" />{label}</>}
+          </Link>
+        ))}
+      </nav>
+    )}
+    </>
   )
 }

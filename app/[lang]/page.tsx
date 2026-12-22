@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { Hero } from "@/components/proto/hero"
 import { Cases, Closing, Foot, Problems, Process, Services } from "@/components/proto/sections"
+import { Reviews } from "@/components/proto/reviews"
+import { Showcase } from "@/components/proto/showcase"
 import { JsonLd } from "@/components/seo/json-ld"
 import { isLocale } from "@/lib/i18n/config"
 import { getDictionary } from "@/lib/i18n/get-dictionary"
@@ -29,7 +31,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 /**
  * Home con el lenguaje de los vídeos de Klyra Works.
  * Orden: el problema primero, luego lo que hacemos, la prueba (casos con
- * su propia página), cómo trabajamos y el contacto.
+ * su propia página y sitios publicados), cómo trabajamos, lo que dicen
+ * los clientes y el contacto.
  */
 export default async function Home({ params }: PageProps) {
   const { lang } = await params
@@ -43,7 +46,9 @@ export default async function Home({ params }: PageProps) {
         <Problems />
         <Services />
         <Cases />
+        <Showcase />
         <Process />
+        <Reviews />
         <Closing />
         <JsonLd data={professionalServiceJsonLd(lang, dict)} />
       </main>

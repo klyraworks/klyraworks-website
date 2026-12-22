@@ -5,7 +5,7 @@ import { localizedPath } from "@/lib/i18n/routes"
 
 /** `privacyHref` cambia en el prototipo, que tiene sus propias páginas legales. */
 export const termsDoc = (privacyHref: string = localizedPath("privacy", "en")): LegalDocument => ({
-  updated: "2026-11-29",
+  updated: "2026-12-22",
   sections: [
     {
       id: "about-this-site",
@@ -77,7 +77,8 @@ export const termsDoc = (privacyHref: string = localizedPath("privacy", "en")): 
       title: "External links",
       content: (
         <p>
-          The website includes links to third-party services such as WhatsApp and Instagram. When you use them you
+          Project descriptions reflect the time of delivery or use. Animations are illustrative recreations. Features and availability may change.
+          The website includes links to third-party services such as WhatsApp, Instagram, Google Maps and our clients’ websites. When you use them you
           leave our website, and the terms and privacy policies of each service apply. We have no control over them.
         </p>
       ),

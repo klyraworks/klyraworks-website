@@ -29,12 +29,10 @@ import { TikTokIcon } from "@/components/icons/tiktok"
 import { WhatsAppIcon } from "@/components/icons/whatsapp"
 import { site } from "@/content/site"
 import { whatsappUrl } from "@/lib/whatsapp"
-import { CASE_SLUGS, type CaseSlug } from "./case-meta"
+import type { CaseSlug } from "./case-meta"
 import { fill } from "./format"
 import { useI18n } from "./i18n"
 import { EASE, gsap, playOnView, prefersReducedMotion, ScrollTrigger, useHeadingIn, useIsoLayoutEffect } from "./motion"
-import { PanelView, buildPanel } from "./scenes"
-import { FinChatView, buildFinChat } from "./scenes-finanzas"
 import { protoHref } from "./routes"
 import { Words } from "./words"
 
@@ -281,7 +279,9 @@ export function Problems() {
         <div className="sec-head">
           <p className="eyebrow">{t.problems.eyebrow}</p>
           <h2 id="prob-title" className="caption">
-            <Words text={t.problems.title} />
+            {t.problems.title.startsWith("¿") && <span className="question">¿</span>}
+            <Words text={t.problems.title.replace(/^¿|[?]$/g, "")} />
+            <span className="question">?</span>
           </h2>
           <p className="lead">{t.problems.lead}</p>
         </div>
@@ -400,11 +400,6 @@ export function Services() {
  * Casos reales (cada uno abre su propia página)
  * ------------------------------------------------------------------ */
 
-const PREVIEWS: Record<CaseSlug, { View: () => ReactNode; build: (root: HTMLElement) => gsap.core.Timeline }> = {
-  "el-restaurador": { View: PanelView, build: buildPanel },
-  finanzas: { View: FinChatView, build: buildFinChat },
-}
-
 export function CaseFacts({ problem, solution, result }: { problem: string; solution?: string; result: string }) {
   const labels = useI18n().t.cases.facts
   return (
@@ -427,14 +422,41 @@ export function CaseFacts({ problem, solution, result }: { problem: string; solu
   )
 }
 
+/** Lo que hace cada sistema en un gesto: entra algo y queda registrado. */
+const Gesture = ({ ask, ok }: { ask: string; ok: string }) => (
+  <span className="job-viz" aria-hidden="true">
+    <span className="job-ask">{ask}</span>
+    <span className="job-ok">
+      <Check strokeWidth={3} />
+      {ok}
+    </span>
+  </span>
+)
+
 export function Cases() {
   const { t, locale } = useI18n()
   const root = useRef<HTMLElement>(null)
   useHeadingIn(root, (q) => {
-    q(".case-prev .viz").forEach((viz, i) => {
-      playOnView(viz, PREVIEWS[CASE_SLUGS[i]].build(viz), "top 80%")
+    q(".job").forEach((job) => {
+      const ask = job.querySelector(".job-ask")
+      const ok = job.querySelector(".job-ok")
+      const tl = gsap
+        .timeline({ paused: true, defaults: { ease: EASE } })
+        .from(ask, { autoAlpha: 0, x: 24, duration: 0.45 }, 0.1)
+        .from(ok, { autoAlpha: 0, x: -16, duration: 0.45 }, 0.75)
+        .from(ok && ok.querySelector("svg"), { scale: 0, rotation: -45, duration: 0.4, ease: "back.out(2.5)" }, 0.95)
+      playOnView(job, tl, "top 82%")
     })
   })
+  const items = t.cases.items
+  const portal = items.supermoto.scenes.escaneo.viz
+  const bot = items["el-restaurador"].scenes.bot.viz
+  const chat = items.finanzas.scenes.chat.viz
+  const rows: { slug: CaseSlug; kind: string; ask: string; ok: string }[] = [
+    { slug: "supermoto", kind: items.supermoto.kind, ask: portal.scanLine, ok: portal.phone },
+    { slug: "finanzas", kind: items.finanzas.kind, ask: chat.message, ok: chat.ok },
+    { slug: "el-restaurador", kind: items["el-restaurador"].kind, ask: bot.message, ok: bot.ok },
+  ]
 
   return (
     <section ref={root} id="casos" data-chapter={t.cases.chapter} className="sec" aria-labelledby="cases-title">
@@ -447,37 +469,24 @@ export function Cases() {
           <p className="lead">{t.cases.lead}</p>
         </div>
 
-        <div className="cases">
-          {CASE_SLUGS.map((slug) => {
-            const { View } = PREVIEWS[slug]
-            const c = t.cases.items[slug]
-            return (
-              <article key={slug} className="case-row" aria-labelledby={`case-${slug}`}>
-                <div>
-                  <p className="case-kind">{c.kind}</p>
-                  <h3 id={`case-${slug}`} className="caption">
-                    <Words text={c.headline} />
-                  </h3>
-                  <CaseFacts problem={c.problem} solution={c.solution} result={c.result} />
-                  <ul className="tech" aria-label={t.cases.tech}>
-                    {c.stack.map((t) => (
-                      <li key={t}>{t}</li>
-                    ))}
-                  </ul>
-                  <Link href={protoHref(locale, { case: slug })} className="btn btn-accent">
-                    {t.cases.cta}
-                    <span className="sr-only">: {c.title}</span>
-                  </Link>
+        <ul className="jobs">
+          {rows.map(({ slug, kind, ask, ok }) => (
+            <li key={slug} className="job">
+              <Link href={protoHref(locale, { case: slug })} className="job-row">
+                <div className="job-id">
+                  <h3>{items[slug].title}</h3>
+                  <span className="case-kind">{kind}</span>
                 </div>
-                <div className="case-prev">
-                  <div className="viz" aria-hidden="true">
-                    <View />
-                  </div>
-                </div>
-              </article>
-            )
-          })}
-        </div>
+                <span className="job-text">{t.cases.brief[slug]}</span>
+                <Gesture ask={ask} ok={ok} />
+                <span className="job-go">
+                  <span className="sr-only">{t.cases.cta}</span>
+                  <ArrowRight aria-hidden="true" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
@@ -563,7 +572,9 @@ export function Closing() {
     { id: "problemas", label: t.problems.chapter },
     { id: "servicios", label: t.services.chapter },
     { id: "casos", label: t.cases.chapter },
+    { id: "webs", label: t.webs.chapter },
     { id: "proceso", label: t.process.chapter },
+    { id: "resenas", label: t.reviews.chapter },
   ]
   const root = useRef<HTMLElement>(null)
   useHeadingIn(root, (q) => {

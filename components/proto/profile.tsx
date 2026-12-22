@@ -54,6 +54,19 @@ export function ProfileHero() {
         <h1 id="hero-title" className="pf-name" data-in>
           {profile.name}
         </h1>
+        <svg className="dev-loop" viewBox="0 0 300 176" aria-hidden="true" fill="none">
+          <rect x="12" y="8" width="244" height="152" rx="19" fill="var(--surface)" stroke="currentColor" strokeWidth="3" />
+          {[34,49,64].map(x => <circle key={x} cx={x} cy="28" r="4" fill="currentColor" />)}
+          <path d="M13 45H255" stroke="currentColor" strokeWidth="2"/>
+          <g strokeWidth="8" strokeLinecap="round">
+            <path d="M37 69h60M56 94h90M56 118h46" stroke="var(--signal)" />
+            <path className="code-run" d="M114 69h78M163 94h44M120 118h50" stroke="currentColor" />
+          </g>
+          <g className="code-tag">
+            <rect x="192" y="97" width="99" height="67" rx="18" fill="var(--signal)" />
+            <path d="m222 119-12 11 12 11m39-22 12 11-12 11m-13-28-13 34" stroke="var(--on-signal)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
+          </g>
+        </svg>
         <p className="pf-lead" data-in>
           {h.lead}
         </p>
